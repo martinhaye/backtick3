@@ -133,8 +133,22 @@ body {
   color: var(--pass);
 }
 
+.chip--fail {
+  border-color: #c45c5c;
+  color: #e88a8a;
+}
+
 .chip--na {
   color: var(--na);
+}
+
+button.chip {
+  cursor: pointer;
+  font: inherit;
+}
+
+button.chip:hover {
+  filter: brightness(1.1);
 }
 
 /* ---- Bottom action bar ---- */
@@ -169,4 +183,199 @@ body {
 .bar-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+.bar-btn--start {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.phase-label {
+  margin-left: var(--space-2);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: lowercase;
+}
+
+/* ---- History panel ---- */
+
+.history-panel {
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-2) var(--space-3);
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.history-item {
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.history-index {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.history-item p {
+  margin: var(--space-1) 0 0;
+  font-size: 0.9rem;
+}
+
+.history-pop {
+  color: #e88a8a;
+  margin-bottom: var(--space-2);
+}
+
+/* ---- Room screen ---- */
+
+.room-screen,
+.configure-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.room-header,
+.configure-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: max(var(--space-2), env(safe-area-inset-top)) var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.room-title,
+.configure-title {
+  flex: 1;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.usage-summary {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.room-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-3);
+}
+
+.room-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.log-entry {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-2);
+  background: var(--bg-elev);
+}
+
+.log-entry__head {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  padding: var(--space-2);
+  cursor: pointer;
+}
+
+.log-entry__title {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.log-entry__summary {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.log-entry__detail {
+  padding: 0 var(--space-2) var(--space-2);
+  font-size: 0.8rem;
+}
+
+.log-pre {
+  overflow-x: auto;
+  background: var(--bg);
+  border-radius: 0.35rem;
+  padding: var(--space-2);
+  font-size: 0.72rem;
+  white-space: pre-wrap;
+}
+
+.log-pre--muted {
+  color: var(--text-muted);
+}
+
+.log-error {
+  color: #e88a8a;
+}
+
+/* ---- Configure screen ---- */
+
+.configure-form {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: 0.85rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+}
+
+.config-status {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.configure-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.configure-message {
+  font-size: 0.85rem;
+  color: var(--pass);
+}
+
+.contract-section h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 0.95rem;
 }
