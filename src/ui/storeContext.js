@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "preact/hooks";
+import { useState, useEffect } from "preact/hooks";
 
 /** @type {import('../core/store.js').ReturnType<typeof import('../core/store.js').createStore> | null} */
 let storeRef = null;
@@ -10,6 +10,7 @@ export function setStore(store) {
 
 export function useBacktick() {
   if (!storeRef) throw new Error("Store not initialized");
-  const state = useSyncExternalStore(storeRef.subscribe, storeRef.getState, storeRef.getState);
-  return { state, dispatch: storeRef.dispatch, ports: storeRef.ports };
+  const [, setTick] = useState(0);
+  useEffect(() => storeRef.subscribe(() => setTick((t) => t + 1)), []);
+  return { state: storeRef.getState(), dispatch: storeRef.dispatch, ports: storeRef.ports };
 }
