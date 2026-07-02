@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Backtick tests</title>
+  </head>
+  <body>
+    <pre id="out">Running…</pre>
+    <script type="module">
+      const origLog = console.log;
+      const origErr = console.error;
+      const out = document.getElementById("out");
+      const lines = [];
+      console.log = (...args) => {
+        lines.push(args.join(" "));
+        origLog(...args);
+        out.textContent = lines.join("\n");
+      };
+      console.error = (...args) => {
+        lines.push(args.join(" "));
+        origErr(...args);
+        out.textContent = lines.join("\n");
+      };
+      await import("./run.js");
+    </script>
+  </body>
+</html>
